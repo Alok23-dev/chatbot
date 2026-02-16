@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakshak AI - Women Safety Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 95vh;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            margin-right: 10px;
+            background: white;
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 75%;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .typing {
+            border-right: 2px solid #999;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { border-color: transparent; }
+            25%, 75% { border-color: #999; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: white;
+            border-top-left-radius: 4px;
+            align-self: flex-start;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+        
+        .user-message {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-top-right-radius: 4px;
+            align-self: flex-end;
+        }
+        
+        .emergency-alert {
+            background: linear-gradient(to right, var(--danger), #ff6b6b);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+        
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .quick-btn {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+        
+        .lang-btn {
+            background: #f0f0f0;
+            border: none;
+            border-radius: 15px;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .emergency-btn {
+            background: linear-gradient(to right, var(--danger), #ff6b6b);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            color: #6c757d;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .safety-tip {
+            background: #e7f5ff;
+            border-left: 4px solid var(--info);
+        }
+        
+        .important-note {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            body {
+                padding: 0;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>Rakshak AI</h1>
+            </div>
+            <div class="tagline">Your Trustworthy Digital Companion for Women's Safety</div>
+        </div>
+        
+        <div class="language-selector">
+            <button class="lang-btn active" id="english-btn">English</button>
+            <button class="lang-btn" id="hindi-btn">हिंदी (Hindi)</button>
+        </div>
+        
+        <div class="chat-container" id="chat-container"></div>
+        
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+        </div>
+        
+        <button class="emergency-btn" onclick="triggerEmergency()">
+            <i class="fas fa-bell"></i> EMERGENCY ASSISTANCE
+        </button>
+        
+        <div class="footer">
+            <p>Rakshak AI - Empowering Women with Safety Information & Support</p>
+            <p>Note: This is a demonstration chatbot. In real emergencies, please contact local authorities immediately.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'english';
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const englishBtn = document.getElementById('english-btn');
+        const hindiBtn = document.getElementById('hindi-btn');
+
+        // Language buttons
+        englishBtn.addEventListener('click', () => setLanguage('english'));
+        hindiBtn.addEventListener('click', () => setLanguage('hindi'));
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            englishBtn.classList.toggle('active', lang === 'english');
+            hindiBtn.classList.toggle('active', lang === 'hindi');
+            userInput.placeholder = lang === 'english' 
+                ? 'Type your message here...' 
+                : 'अपना संदेश यहाँ टाइप करें...';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        function sendQuickMessage(message) {
+            userInput.value = message;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            addMessage(message, 'user');
+            userInput.value = '';
+            setTimeout(() => generateResponse(message), 500);
+        }
+
+        function addMessage(text, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender + '-message');
+            messageElement.textContent = text;
+            chatContainer.appendChild(messageElement);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function generateResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            let response = '';
+
+            if (lowerMessage.includes('hi') || lowerMessage.includes('hello') || lowerMessage.includes('namaste')) {
+                response = currentLanguage === 'hindi'
+                    ? "नमस्ते! मैं Rakshak AI हूं — आपकी सुरक्षा साथी। आप मुझसे सुरक्षा, इमरजेंसी, कानूनी अधिकार, हेल्पलाइन या self-defense के बारे में पूछ सकती हैं।"
+                    : "Hello! I'm Rakshak AI — your safety companion. You can ask me about safety tips, emergencies, legal rights, helplines, or self-defense.";
+            }
+            else if (lowerMessage.includes('help') || lowerMessage.includes('emergency') || lowerMessage.includes('unsafe') || lowerMessage.includes('following') || lowerMessage.includes('danger')) {
+                response = getEmergencyResponse();
+            }
+            else if (lowerMessage.includes('tip') || lowerMessage.includes('safety')) {
+                response = getSafetyTips();
+            }
+            else if (lowerMessage.includes('defense') || lowerMessage.includes('defence')) {
+                response = getSelfDefenseTips();
+            }
+            else if (lowerMessage.includes('helpline') || lowerMessage.includes('number')) {
+                response = getHelplineNumbers();
+            }
+            else if (lowerMessage.includes('legal') || lowerMessage.includes('right')) {
+                response = getLegalRights();
+            }
+            else if (lowerMessage.includes('scared') || lowerMessage.includes('stress') || lowerMessage.includes('anxious') || lowerMessage.includes('afraid')) {
+                response = getEmotionalSupport();
+            } else {
+                response = getDefaultResponse();
+            }
+
+            // Typing effect
+            const botMessage = document.createElement('div');
+            botMessage.classList.add('message', 'bot-message', 'typing');
+            chatContainer.appendChild(botMessage);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            let index = 0;
+            const typingInterval = setInterval(() => {
+                botMessage.textContent += response[index];
+                index++;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                if (index === response.length) {
+                    clearInterval(typingInterval);
+                    botMessage.classList.remove('typing');
+                    addQuickButtons();
+                }
+            }, 20);
+        }
+
+        function addQuickButtons() {
+            const quickButtons = document.createElement('div');
+            quickButtons.classList.add('message', 'bot-message');
+            quickButtons.innerHTML = `
+                <div class="quick-buttons">
+                    <div class="quick-btn" onclick="sendQuickMessage('Safety tips')">Safety Tips</div>
+                    <div class="quick-btn" onclick="sendQuickMessage('Emergency help')">Emergency Help</div>
+                    <div class="quick-btn" onclick="sendQuickMessage('Self-defense')">Self-defense</div>
+                    <div class="quick-btn" onclick="sendQuickMessage('Helpline numbers')">Helpline Numbers</div>
+                </div>
+            `;
+            chatContainer.appendChild(quickButtons);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function getEmergencyResponse() {
+            return currentLanguage === 'hindi' 
+                ? `तुरंत सहायता! कृपया इन चरणों का पालन करें:\n1. तुरंत 100, 1091 या 112 पर कॉल करें\n2. अपने परिवार और विश्वसनीय दोस्तों को सतर्क करें\n3. यदि संभव हो तो किसी सार्वजनिक स्थान पर जाएं\n4. अपना लाइव location शेयर करें\n5. शोर मचाएं और ध्यान आकर्षित करें यदि कोई आपको नुकसान पहुंचाने की कोशिश करता है`
+                : `Immediate assistance! Please follow these steps:\n1. Call 100, 1091 or 112 immediately\n2. Alert your family and trusted friends\n3. Move to a public area if possible\n4. Share your live location with trusted contacts\n5. Make noise and attract attention if someone tries to harm you`;
+        }
+
+        function getSafetyTips() {
+            return currentLanguage === 'hindi'
+                ? `सुरक्षा युक्तियाँ:\n• रात में अकेले यात्रा करते समय सावधानी बरतें\n• हमेशा अपने परिवार को अपना location शेयर करें\n• अपने फोन में emergency नंबर स्पीड डायल पर रखें\n• अंधेरी या सुनसान जगहों से बचें\n• अपनी intuition पर भरोसा करें - यदि कुछ गलत लगे, तो तुरंत सुरक्षित स्थान पर जाएं`
+                : `Safety Tips:\n• Be cautious when traveling alone at night\n• Always share your location with family\n• Keep emergency numbers on speed dial\n• Avoid dark or isolated areas\n• Trust your intuition - if something feels wrong, move to a safe place immediately`;
+        }
+
+        function getSelfDefenseTips() {
+            return currentLanguage === 'hindi'
+                ? `स्व-रक्षा सलाह:\n• vulnerable points पर हमला करें: आँखें, नाक, गला, घुटने\n• जोर से चिल्लाएं: "आग लगा दो" या "बचाओ"\n• अपनी चाबियों को हथियार के रूप में इस्तेमाल करें\n• self-defense classes के लिए जाएं\n• pepper spray रखें (यदि कानूनी हो) और इसे उपयोग करना जानें`
+                : `Self-defense advice:\n• Target vulnerable points: eyes, nose, throat, knees\n• Shout loudly: "Fire" or "Help" to attract attention\n• Use your keys as a weapon\n• Take self-defense classes for proper training\n• Carry pepper spray (if legal) and know how to use it`;
+        }
+
+        function getHelplineNumbers() {
+            return currentLanguage === 'hindi'
+                ? `महिला हेल्पलाइन नंबर (भारत):\n• पुलिस: 100\n• महिला हेल्पलाइन: 1091\n• राष्ट्रीय emergency number: 112\n• महिला हेल्पलाइन (दिल्ली): 1091\n• राष्ट्रीय महिला आयोग: 011-26942369, 26944754`
+                : `Women Helpline Numbers (India):\n• Police: 100\n• Women Helpline: 1091\n• National Emergency Number: 112\n• Women Helpline (Delhi): 1091\n• National Commission for Women: 011-26942369, 26944754`;
+        }
+
+        function getLegalRights() {
+            return currentLanguage === 'hindi'
+                ? `महिलाओं के कानूनी अधिकार (भारत):\n• यौन उत्पीड़न के खिलाफ कानून (POSH Act)\n• दहेज निषेध अधिनियम\n• घरेलू हिंसा अधिनियम\n• अश्लील प्रतिनिधित्व (निषेध) अधिनियम\n• बलात्कार और यौन उत्पीड़न के खिलाफ कड़े कानून`
+                : `Legal Rights for Women (India):\n• Protection against sexual harassment (POSH Act)\n• Dowry Prohibition Act\n• Domestic Violence Act\n• Indecent Representation of Women (Prohibition) Act\n• Strong laws against rape and sexual assault`;
+        }
+
+        function getEmotionalSupport() {
+            return currentLanguage === 'hindi'
+                ? `यदि आप डर या चिंता महसूस कर रही हैं:\n• गहरी साँस लें और शांत रहें\n• किसी विश्वसनीय मित्र या परिवार से बात करें\n• आप अकेली नहीं हैं, helpline पर कॉल करें\n• खुद को सुरक्षित स्थान पर रखें`
+                : `If you feel scared or anxious:\n• Take deep breaths and stay calm\n• Talk to a trusted friend or family member\n• You are not alone, call the helpline\n• Keep yourself in a safe place`;
+        }
+
+        function getDefaultResponse() {
+            return currentLanguage === 'hindi'
+                ? "मुझे खेद है, मैं आपकी बात समझ नहीं पाई। आप 'Safety tips', 'Emergency help', 'Self-defense', या 'Helpline numbers' पूछ सकती हैं।"
+                : "Sorry, I didn’t understand that. You can ask about 'Safety tips', 'Emergency help', 'Self-defense', or 'Helpline numbers'.";
+        }
+
+        function triggerEmergency() {
+            alert(currentLanguage === 'hindi' 
+                ? "आपकी सुरक्षा के लिए तुरंत 100 या 112 पर कॉल करें!"
+                : "For your safety, immediately call 100 or 112!");
+        }
+
+        // Initialize chatbot on page load
+        function initChat() {
+            generateResponse('hi'); // Greet user automatically
+        }
+
+        window.addEventListener('DOMContentLoaded', initChat);
+    </script>
+</body>
+</html>
